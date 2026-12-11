@@ -8,10 +8,32 @@ class Couch:
         return self.width * self.length
 
 
-##########################################
-#       Add your new classes here!       #
-# (Make sure not to accidentally indent) #
-##########################################
+class SleeperSofa(Couch):
+    def __init__(self,length, width, folded_out=False, sheets=None):
+        super().__init__(length, width)
+        self.folded_out = folded_out
+        self.sheets = sheets
+        
+    def convert(self):
+        if self.folded_out == False:
+            self.width *= 2
+            self.folded_out = True
+        else:
+            self.width /= 2
+            self.folded_out = False
+
+    def put_on_sheets(self, sheets):
+        if self.folded_out == True and self.sheets == None:
+            self.sheets = sheets
+
+    def remove_sheets(self):
+        self.sheets = None
+
+
+class Sheets:
+    def __init__(self, material="cotton"):
+        self.material = material                
+
 
 
 ########## WAVE 1 ##########
